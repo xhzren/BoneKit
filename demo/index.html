@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoneKit · 骨骼调试台</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 29L19 10L31 24Z" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3" fill="white"><circle cx="10" cy="29" r="5"/><circle cx="19" cy="10" r="5"/><circle cx="31" cy="24" r="5"/></g></svg>BoneKit</div>
+    <span class="ver">v0.1.0</span><span class="status">本地运行</span>
+  </header>
+  <main>
+    <div class="bar">
+      <h1>骨骼调试台</h1>
+      <nav aria-label="骨骼模型"><button data-rig="hand">手部</button><button data-rig="leg">腿部</button><button data-rig="arm">机械臂</button></nav>
+    </div>
+    <section>
+      <div class="stage">
+        <div class="hud"><span id="label"></span><span id="count"></span></div>
+        <svg id="view" viewBox="0 0 400 400" aria-label="可拖动的骨骼模型">
+          <g id="drawing"></g>
+        </svg>
+        <div class="foot"><span id="hint" role="status">拖动圆点 · 逆向求解</span><button id="fit">适应画布</button></div>
+      </div>
+      <aside>
+        <div class="row"><h2>关节控制</h2><button class="link" id="reset">重置姿势</button></div>
+        <label for="joint">当前骨骼</label>
+        <select id="joint"></select>
+        <div class="row"><label for="angle">局部角度</label><output id="value" for="angle"></output></div>
+        <input type="range" id="angle" step="0.1">
+        <div class="row endpoints"><span id="min"></span><span id="max"></span></div>
+        <div class="coords"><span>末端坐标</span><code id="xy"></code></div>
+        <hr>
+        <h2>姿势快照</h2>
+        <div class="buttons"><button id="save">保存姿势</button><button id="restore" disabled>恢复姿势</button></div>
+        <div class="buttons"><button id="download">导出 JSON</button><button id="upload">导入 JSON</button></div>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <div id="message" role="status"></div>
+      </aside>
+    </section>
+    <footer><span><i></i>选中骨骼</span><span><i></i>可调关节</span><span><i></i>固定骨骼</span></footer>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

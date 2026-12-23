@@ -1,0 +1,12 @@
+{
+  "id":"arm",
+  "origin":[124, 335],
+  "bones":[
+    {"id":"mount", "length":36, "angle":-90, "min":-90, "max":-90},
+    {"id":"boom", "parent":"mount", "length":145, "angle":-16, "min":-75, "max":75},
+    {"id":"forearm", "parent":"boom", "length":158, "angle":80, "min":-140, "max":140},
+    {"id":"tool", "parent":"forearm", "length":77, "angle":70, "min":-120, "max":120},
+    {"id":"jaw_a", "parent":"tool", "length":34, "angle":-35, "min":-65, "max":0},
+    {"id":"jaw_b", "parent":"tool", "length":34, "angle":35, "min":0, "max":65}
+  ]
+}

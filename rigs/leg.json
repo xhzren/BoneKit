@@ -1,0 +1,10 @@
+{
+  "id":"leg",
+  "origin":[168, 42],
+  "bones":[
+    {"id":"thigh", "length":148, "angle":59, "min":-20, "max":125},
+    {"id":"shin", "parent":"thigh", "length":142, "angle":62, "min":0, "max":145},
+    {"id":"foot", "parent":"shin", "length":72, "angle":-98, "min":-125, "max":-45},
+    {"id":"toes", "parent":"foot", "length":31, "angle":-22, "min":-50, "max":35}
+  ]
+}

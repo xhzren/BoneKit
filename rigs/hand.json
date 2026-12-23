@@ -1,0 +1,26 @@
+{
+  "id": "hand",
+  "origin": [202, 356],
+  "bones": [
+    {"id":"wrist", "length":39, "angle":-90, "min":-90, "max":-90},
+    {"id":"thumb_base", "parent":"wrist", "length":67, "angle":-50, "min":-70, "max":-20},
+    {"id":"thumb_1", "parent":"thumb_base", "length":55, "angle":-9, "min":-35, "max":65},
+    {"id":"thumb_tip", "parent":"thumb_1", "length":47, "angle":19, "min":-15, "max":85},
+    {"id":"index_base", "parent":"wrist", "length":119, "angle":-24, "min":-24, "max":-24},
+    {"id":"index_1", "parent":"index_base", "length":64, "angle":9, "min":-25, "max":85},
+    {"id":"index_2", "parent":"index_1", "length":44, "angle":4, "min":-10, "max":100},
+    {"id":"index_tip", "parent":"index_2", "length":35, "angle":7, "min":-8, "max":75},
+    {"id":"middle_base", "parent":"wrist", "length":124, "angle":-3, "min":-3, "max":-3},
+    {"id":"middle_1", "parent":"middle_base", "length":69, "angle":-1, "min":-30, "max":80},
+    {"id":"middle_2", "parent":"middle_1", "length":46, "angle":2, "min":-10, "max":100},
+    {"id":"middle_tip", "parent":"middle_2", "length":36, "angle":5, "min":-8, "max":75},
+    {"id":"ring_base", "parent":"wrist", "length":118, "angle":18, "min":18, "max":18},
+    {"id":"ring_1", "parent":"ring_base", "length":64, "angle":-10, "min":-50, "max":65},
+    {"id":"ring_2", "parent":"ring_1", "length":43, "angle":4, "min":-10, "max":100},
+    {"id":"ring_tip", "parent":"ring_2", "length":34, "angle":5, "min":-8, "max":75},
+    {"id":"little_base", "parent":"wrist", "length":110, "angle":43, "min":43, "max":43},
+    {"id":"little_1", "parent":"little_base", "length":48, "angle":-21, "min":-60, "max":55},
+    {"id":"little_2", "parent":"little_1", "length":33, "angle":6, "min":-10, "max":100},
+    {"id":"little_tip", "parent":"little_2", "length":26, "angle":5, "min":-8, "max":75}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@xhzren/bonekit",
+  "version": "0.1.0",
+  "description": "Data-driven 2D skeletons, joint limits and IK in TypeScript",
+  "type": "module",
+  "private": true,
+  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./rigs/*": "./rigs/*" },
+  "files": ["dist", "rigs"],
+  "scripts": {
+    "dev": "vite --open /demo/",
+    "build": "tsc && node scripts/build-demo.mjs",
+    "check": "tsc --noEmit && tsc -p demo",
+    "test": "npm run check && npm run build && node --test tests/*.test.mjs"
+  },
+  "engines": {"node": ">=22.12"},
+  "devDependencies": {"typescript": "~5.9.3", "vite": "^7.3.0"}
+}

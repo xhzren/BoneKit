@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{font:15px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#172238;background:#f4f6fa;--blue:#315fed;--border:#dfe5ef}
+body,h1,h2{margin:0}
+header,.row,.bar,.brand,.hud,.foot,footer,footer span{display:flex;align-items:center}
+header{background:white;height:72px;border-bottom:1px solid var(--border);padding:0 max(5%,(100% - 1080px)/2);gap:12px}
+.brand{font-size:23px;letter-spacing:-.8px;font-weight:800;gap:7px}
+.brand svg{width:36px;color:var(--blue)}
+.ver,code,.hud,.endpoints,output{font-family:ui-monospace,Consolas,monospace}
+.ver{font-size:12px;color:#526580;background:#eef2f8;border-radius:6px;padding:3px 7px}
+.status{margin-left:auto;font-size:13px;color:#44566e}
+.status:before{content:'';display:inline-block;width:7px;height:7px;background:#16b190;border-radius:50%;margin:0 7px 2px}
+main{width:min(90%,1080px);margin:34px auto}
+.row,.bar,.hud,.foot{justify-content:space-between}
+h1{font-size:26px;letter-spacing:-.5px}
+.bar{margin-bottom:21px}
+nav{display:flex;gap:4px;border-radius:12px;background:#e6ebf3;padding:4px}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--blue)}
+button,select{background:white;border:1px solid var(--border);border-radius:9px;color:inherit;padding:10px 12px;font-weight:550;font-size:14px}
+button:hover:not(:disabled){border-color:#879ddb}
+button:disabled{opacity:.45;cursor:default}
+nav button{min-width:82px;border:none;padding:8px 14px;background:none;color:#58677f}
+nav [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 1px 5px #25355d19}
+section{display:grid;grid-template-columns:1fr 342px;gap:20px}
+.stage,aside{border-radius:18px;overflow:hidden}
+.stage{position:relative;display:grid;place-items:center;background-color:#101b30;background-image:radial-gradient(#2a3b57 1px,transparent 1.2px);background-size:20px 20px;background-position:center}
+.hud,.foot{position:absolute;left:20px;right:20px;color:#afc3df;font-size:13px;pointer-events:none}
+.hud{top:17px}
+.foot{bottom:14px}
+#label{color:#64f1ce;letter-spacing:1.5px;font-weight:700}
+#fit{pointer-events:auto;border-color:#435069;color:#dae5f7;background:#1d2b44;padding:6px 10px;font-size:12px}
+#view{width:100%;height:100%;position:absolute;inset:0;touch-action:none;user-select:none}
+#drawing circle{cursor:grab}
+#drawing circle:active{cursor:grabbing}
+aside{border:1px solid var(--border);padding:24px;background:white}
+h2{font-size:17px}
+.link{border:none;color:var(--blue);font-size:13px;padding:6px 0}
+label{display:block;font-size:14px;color:#4e6079}
+label[for=joint]{margin:20px 0 7px}
+select{width:100%;margin-bottom:20px;font-family:monospace;font-size:15px}
+output{font-size:20px;color:var(--blue);font-weight:bold}
+input[type=range]{width:100%;margin:13px 0 4px;display:block}
+.endpoints{font-size:12px;color:#75859b}
+.coords{margin-top:20px;padding:13px 12px;background:#f3f6fb;display:flex;justify-content:space-between;border-radius:9px;color:#465a74;font-size:13px}
+hr{border:none;border-top:1px solid var(--border);margin:23px 0}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+#save{background:var(--blue);color:white;border-color:transparent}
+#message{font-size:13px;color:#405f90;min-height:20px;margin-top:10px}
+footer{gap:22px;color:#5b6b83;font-size:13px;margin:16px 0}
+i{display:block;width:9px;height:9px;border-radius:50%;background:#11c59b;margin-right:7px}
+footer span:nth-child(2) i{background:#789dff}
+footer span:last-child i{background:#8593ab}
+@media(max-width:780px){
+  main{width:94%;margin:17px auto}
+  header{height:56px;padding:0 3%}
+  .brand{font-size:21px}.brand svg{width:30px}
+  section{grid-template-columns:1fr;gap:14px}
+  .bar{margin-bottom:13px}h1{font-size:19px}
+  nav button{min-width:0;font-size:13px;padding:7px 12px}
+  .stage{height:clamp(340px,50svh,510px)}
+  aside{padding:17px}
+  .hud,.foot{left:12px;right:12px;font-size:12px}.hud{top:12px}.foot{bottom:10px}
+  label[for=joint]{margin:9px 0 5px}select{margin-bottom:12px}
+  footer{gap:14px;font-size:12px}
+}
+@media(max-width:355px){nav button{padding:6px 8px}h1{font-size:17px}}
