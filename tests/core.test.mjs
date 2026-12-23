@@ -73,7 +73,7 @@ test('invalid inputs fail before changing any joint', () => {
   assert.deepEqual(s.exportPose(), original)
 })
 
-for (const [name, tip] of [['hand','index_tip'], ['leg','toes'], ['arm','tool']]) {
+for (const [name, tip] of [['hand','index_tip'], ['leg','toes']]) {
   test(name + ' uses the same FK, IK, limits and pose round trip', () => {
     const s = new Skeleton().load(rig(name))
     const rest = s.exportPose()

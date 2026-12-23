@@ -1,17 +1,35 @@
 {
   "name": "@xhzren/bonekit",
-  "version": "0.1.0",
-  "description": "Data-driven 2D skeletons, joint limits and IK in TypeScript",
+  "version": "0.2.0",
+  "description": "BoneKit 人体工坊 · 三维全身与局部姿势调试",
   "type": "module",
   "private": true,
-  "exports": { ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }, "./rigs/*": "./rigs/*" },
-  "files": ["dist", "rigs"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./rigs/*": "./rigs/*"
+  },
+  "files": [
+    "dist",
+    "rigs"
+  ],
   "scripts": {
     "dev": "vite --open /demo/",
     "build": "tsc && node scripts/build-demo.mjs",
     "check": "tsc --noEmit && tsc -p demo",
-    "test": "npm run check && npm run build && node --test tests/*.test.mjs"
+    "test": "npm run check && npm run build && tsc -p demo --noEmit false --outDir preview/test && node --test tests/*.test.mjs"
   },
-  "engines": {"node": ">=22.12"},
-  "devDependencies": {"typescript": "~5.9.3", "vite": "^7.3.0"}
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "three": "^0.180.0"
+  }
 }

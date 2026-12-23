@@ -2,46 +2,61 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BoneKit · 骨骼调试台</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>BoneKit · 人体工坊</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-  <header>
-    <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 29L19 10L31 24Z" fill="none" stroke="currentColor" stroke-width="3"/><g stroke="currentColor" stroke-width="3" fill="white"><circle cx="10" cy="29" r="5"/><circle cx="19" cy="10" r="5"/><circle cx="31" cy="24" r="5"/></g></svg>BoneKit</div>
-    <span class="ver">v0.1.0</span><span class="status">本地运行</span>
-  </header>
-  <main>
-    <div class="bar">
-      <h1>骨骼调试台</h1>
-      <nav aria-label="骨骼模型"><button data-rig="hand">手部</button><button data-rig="leg">腿部</button><button data-rig="arm">机械臂</button></nav>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32"><circle cx="16" cy="6" r="3"/><path d="M4 10l12 4 12-4M16 14v6l-8 8m8-8 8 8"/></svg></div>
+  <h1>人体工坊</h1><small>BoneKit</small>
+  <button id="undo" aria-label="撤销" title="撤销"><svg><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg></button>
+  <button id="redo" aria-label="重做" title="重做"><svg><path d="m15 5 6 6-6 6m5-6H10a6 6 0 0 0 0 12" transform="translate(0 -2)"/></svg></button>
+  <button id="reset" aria-label="重置当前区域" title="重置当前区域"><svg><path d="M3 12a9 9 0 1 0 3-6L3 9m0-6v6h6"/></svg></button>
+  <button id="save" class="purple" aria-label="姿势文件" title="姿势文件"><svg><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+</header>
+<main>
+  <nav id="regions" class="seg" aria-label="查看范围"></nav>
+  <div class="grid">
+    <div class="visual">
+      <section id="stage">
+        <canvas id="gl"></canvas><canvas id="overlay" aria-label="人体姿势，拖动关节点调整，拖动空白处旋转"></canvas>
+        <div class="float row tl"><div id="views" class="seg"></div></div>
+        <div class="float row tr">
+          <button id="wire" title="切换模型、骨骼叠加或纯骨骼" aria-label="切换骨骼显示"><svg><path d="m6 16 5-9m2 0 5 8M8 18h8"/><circle cx="5" cy="18" r="2.6"/><circle cx="12" cy="5" r="2.6"/><circle cx="19" cy="18" r="2.6"/></svg></button>
+          <button id="expand" title="放大或还原画布" aria-label="放大或还原画布"><svg><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+        </div>
+        <div class="float row bl">
+          <div class="zoom row"><button id="minus" aria-label="缩小">−</button><button id="zoom" title="复位视角">100%</button><button id="plus" aria-label="放大">+</button></div>
+          <button id="spin" aria-label="自动旋转" title="自动旋转"><svg><path d="M9 6 18 12 9 18Z" fill="currentColor"/></svg></button>
+        </div>
+        <div id="sides" class="seg float br"></div>
+        <div id="tip" role="status"></div>
+      </section>
+      <div id="presets"></div>
     </div>
-    <section>
-      <div class="stage">
-        <div class="hud"><span id="label"></span><span id="count"></span></div>
-        <svg id="view" viewBox="0 0 400 400" aria-label="可拖动的骨骼模型">
-          <g id="drawing"></g>
-        </svg>
-        <div class="foot"><span id="hint" role="status">拖动圆点 · 逆向求解</span><button id="fit">适应画布</button></div>
+    <section class="card">
+      <div class="row top">
+        <svg><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+        <h2 id="title">关节调节</h2><button id="single">关节复位</button>
       </div>
-      <aside>
-        <div class="row"><h2>关节控制</h2><button class="link" id="reset">重置姿势</button></div>
-        <label for="joint">当前骨骼</label>
-        <select id="joint"></select>
-        <div class="row"><label for="angle">局部角度</label><output id="value" for="angle"></output></div>
-        <input type="range" id="angle" step="0.1">
-        <div class="row endpoints"><span id="min"></span><span id="max"></span></div>
-        <div class="coords"><span>末端坐标</span><code id="xy"></code></div>
-        <hr>
-        <h2>姿势快照</h2>
-        <div class="buttons"><button id="save">保存姿势</button><button id="restore" disabled>恢复姿势</button></div>
-        <div class="buttons"><button id="download">导出 JSON</button><button id="upload">导入 JSON</button></div>
-        <input id="file" type="file" accept=".json,application/json" hidden>
-        <div id="message" role="status"></div>
-      </aside>
+      <div id="parts" class="wrap"></div>
+      <div id="groups" class="seg wrap"></div>
+      <div id="controls"></div>
+      <div class="row switches">
+        <label><input type="checkbox" id="follow" checked>平滑跟随</label>
+        <label><input type="checkbox" id="spring">松手回位</label>
+      </div>
+      <p>拖动关节点调整姿势，拖动空白处旋转视角。点按缩放百分比可重新居中。</p>
     </section>
-    <footer><span><i></i>选中骨骼</span><span><i></i>可调关节</span><span><i></i>固定骨骼</span></footer>
-  </main>
-  <script type="module" src="./main.ts"></script>
+  </div>
+</main>
+<dialog id="files">
+  <div class="row"><h2>全身姿势</h2><button id="close" aria-label="关闭">×</button></div>
+  <button id="snapshot">保存本地快照</button><button id="restore">恢复本地快照</button>
+  <button id="download" class="purple">导出姿势 JSON</button><button id="upload">导入姿势 JSON</button>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+</dialog>
+<script type="module" src="./main.ts"></script>
 </body>
 </html>
